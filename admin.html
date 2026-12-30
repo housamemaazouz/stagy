@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace administration — STAGY</title>
+<meta name="description" content="Espace de démonstration STAGY : gestion des candidatures, des offres et des demandes des entreprises.">
+<meta name="theme-color" content="#0B2947">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAGY">
+<meta property="og:title" content="Espace administration — STAGY">
+<meta property="og:description" content="Espace de démonstration STAGY : gestion des candidatures, des offres et des demandes des entreprises.">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="playfair-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="bootstrap.min.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="admin">
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<header class="site-header" id="siteHeader">
+  <div class="container-x">
+    <div class="nav-bar">
+      <a class="brand" href="index.html" aria-label="STAGY, accueil">
+        <img class="brand__mark" src="brand-mark.png" alt="" width="46" height="17">
+        <span class="brand__text">
+          <img class="brand__word" src="brand-wordmark.png" alt="STAGY" width="108" height="26">
+          <span class="brand__tag">Stages · Emploi · Hôtellerie · Tourisme</span>
+        </span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="offres.html">Offres</a></li>
+          <li><a href="candidature.html">Candidature</a></li>
+          <li><a href="entreprises.html">Entreprises</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" data-lang-switch>
+          <button class="lang-switch__btn" type="button" aria-expanded="false" aria-haspopup="true" data-lang-toggle>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
+            FR
+          </button>
+          <div class="lang-switch__menu" role="menu" aria-label="Choix de la langue">
+            <button type="button" role="menuitem" data-lang="fr" aria-current="true">Français <span aria-hidden="true">✓</span></button>
+            <button type="button" role="menuitem" data-lang="ar" aria-disabled="true">العربية <span class="tag-soon">Bientôt</span></button>
+          </div>
+        </div>
+        <a class="btn-x btn-gold btn-sm" href="candidature.html">Déposer ma candidature</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" data-nav-toggle>
+          <span></span><span></span><span></span>
+          <span class="visually-hidden">Ouvrir le menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu principal">
+  <ul class="mobile-menu__links">
+    <li><a href="index.html"><span>Accueil</span><span class="idx">01</span></a></li>
+    <li><a href="offres.html"><span>Offres</span><span class="idx">02</span></a></li>
+    <li><a href="candidature.html"><span>Candidature</span><span class="idx">03</span></a></li>
+    <li><a href="entreprises.html"><span>Entreprises</span><span class="idx">04</span></a></li>
+    <li><a href="a-propos.html"><span>À propos</span><span class="idx">05</span></a></li>
+    <li><a href="contact.html"><span>Contact</span><span class="idx">06</span></a></li>
+  </ul>
+  <div class="mobile-menu__foot">
+    <a href="tel:+212522222622"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> 0522 22 26 22</a>
+    <a href="mailto:stagtech@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> stagtech@gmail.com</a>
+    <a href="https://instagram.com/stagy.hunter" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> stagy.hunter</a>
+    <a class="btn-x btn-gold mobile-menu__cta" href="candidature.html">Déposer ma candidature</a>
+  </div>
+</div>
+<main id="contenu" class="admin">
+  <!-- Connexion -->
+  <section class="admin-login" data-login-view>
+    <div class="container-x">
+      <div class="admin-login__card">
+        <div class="admin-login__brand">
+          <img src="brand-mark.png" alt="" width="52" height="19">
+          <img src="brand-wordmark.png" alt="STAGY" width="120" height="29">
+        </div>
+        <h1 style="font-size:1.7rem">Espace administration</h1>
+        <p class="muted">Gestion des candidatures, des offres et des demandes des établissements.</p>
+
+        <div class="demo-note" role="note">
+          <strong>Démonstration</strong>
+          <span>Identifiants de démonstration : <code>admin@stagy.ma</code> / <code>stagy2026</code>. Aucune donnée réelle n’est utilisée.</span>
+        </div>
+
+        <div class="form-status" data-login-status role="alert"></div>
+
+        <form data-login-form novalidate>
+          <div class="field">
+            <label for="loginEmail">Adresse e-mail</label>
+            <input class="input" id="loginEmail" name="email" type="email" autocomplete="username" required aria-describedby="loginEmail-error">
+            <span class="field-error" id="loginEmail-error"></span>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Mot de passe</label>
+            <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" required aria-describedby="loginPassword-error">
+            <span class="field-error" id="loginPassword-error"></span>
+          </div>
+          <button class="btn-x btn-gold btn-block" type="submit">Se connecter</button>
+        </form>
+        <p class="small muted" style="margin-top:18px;text-align:center"><a href="index.html" class="link-arrow" style="font-size:0.85rem">Retour au site</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div class="admin-app" data-app-view hidden>
+    <aside class="admin-side">
+      <div class="admin-side__brand">
+        <img src="brand-mark-light.png" alt="" width="40" height="15">
+        <img src="brand-wordmark-light.png" alt="STAGY" width="86" height="21">
+      </div>
+      <nav class="admin-nav" aria-label="Navigation de l’administration">
+        <button class="admin-nav__item is-active" type="button" data-panel-link="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Tableau de bord
+        </button>
+        <button class="admin-nav__item" type="button" data-panel-link="candidats">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21v-1a5.5 5.5 0 0 1 5.5-5.5h2A5.5 5.5 0 0 1 15.5 20v1"/><path d="M17 11h4M19 9v4"/></svg>
+          Candidats <span class="admin-nav__count" data-count-candidates>0</span>
+        </button>
+        <button class="admin-nav__item" type="button" data-panel-link="offres">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Offres <span class="admin-nav__count" data-count-offers>0</span>
+        </button>
+        <button class="admin-nav__item" type="button" data-panel-link="demandes">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H7l-3 3z"/></svg>
+          Demandes entreprises <span class="admin-nav__count" data-count-requests>0</span>
+        </button>
+      </nav>
+      <div class="admin-side__foot">
+        <button class="admin-link" type="button" data-reset-demo>Réinitialiser la démo</button>
+        <button class="admin-link" type="button" data-logout>Déconnexion</button>
+        <a class="admin-link" href="index.html">Voir le site</a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <div>
+          <p class="admin-top__eyebrow" data-panel-eyebrow>Tableau de bord</p>
+          <h1 class="admin-top__title" data-panel-title>Vue d’ensemble</h1>
+        </div>
+        <div class="admin-top__actions">
+          <span class="pill pill--navy" data-session-email>admin@stagy.ma</span>
+          <button class="btn-x btn-gold btn-sm" type="button" data-new-offer>Nouvelle offre</button>
+        </div>
+      </header>
+
+      <!-- Tableau de bord -->
+      <section class="admin-panel is-active" data-panel="dashboard">
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-card__label">Candidats</span><strong data-stat="candidates">0</strong><span class="stat-card__foot">Total des candidatures reçues</span></div>
+          <div class="stat-card stat-card--warn"><span class="stat-card__label">En attente</span><strong data-stat="pending">0</strong><span class="stat-card__foot">À traiter</span></div>
+          <div class="stat-card stat-card--ok"><span class="stat-card__label">Acceptés</span><strong data-stat="accepted">0</strong><span class="stat-card__foot">Offres acceptées</span></div>
+          <div class="stat-card stat-card--danger"><span class="stat-card__label">Refusés</span><strong data-stat="refused">0</strong><span class="stat-card__foot">Candidatures closes</span></div>
+          <div class="stat-card"><span class="stat-card__label">Offres en ligne</span><strong data-stat="offersOnline">0</strong><span class="stat-card__foot"><span data-stat="offers">0</span> offres au total</span></div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <h2>Dernières candidatures</h2>
+              <button class="admin-link" type="button" data-panel-link="candidats">Tout voir</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead><tr><th scope="col">Candidat</th><th scope="col">Ville</th><th scope="col">Statut</th></tr></thead>
+                <tbody data-recent-candidates></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <h2>Demandes des entreprises</h2>
+              <button class="admin-link" type="button" data-panel-link="demandes">Tout voir</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead><tr><th scope="col">Établissement</th><th scope="col">Poste</th><th scope="col">Statut</th></tr></thead>
+                <tbody data-recent-requests></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Candidats -->
+      <section class="admin-panel" data-panel="candidats" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" type="search" placeholder="Rechercher un nom, un e-mail, une ville…" data-candidate-search aria-label="Rechercher un candidat">
+          </div>
+          <select class="select" data-candidate-filter aria-label="Filtrer par statut" style="max-width:220px">
+            <option value="">Tous les statuts</option>
+            <option value="pending">En attente</option>
+            <option value="accepted">Accepté</option>
+            <option value="refused">Refusé</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table admin-table--wide">
+            <thead>
+              <tr>
+                <th scope="col">Référence</th>
+                <th scope="col">Candidat</th>
+                <th scope="col">Type</th>
+                <th scope="col">Ville</th>
+                <th scope="col">Reçue le</th>
+                <th scope="col">Statut</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody data-candidates-body></tbody>
+          </table>
+        </div>
+        <p class="admin-empty" data-candidates-empty hidden>Aucune candidature ne correspond à cette recherche.</p>
+      </section>
+
+      <!-- Offres -->
+      <section class="admin-panel" data-panel="offres" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" type="search" placeholder="Rechercher une offre…" data-offer-search aria-label="Rechercher une offre">
+          </div>
+          <button class="btn-x btn-navy btn-sm" type="button" data-new-offer>Ajouter une offre</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table admin-table--wide">
+            <thead>
+              <tr>
+                <th scope="col">Intitulé</th>
+                <th scope="col">Établissement</th>
+                <th scope="col">Ville</th>
+                <th scope="col">Type</th>
+                <th scope="col">En ligne</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody data-offers-body></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Demandes -->
+      <section class="admin-panel" data-panel="demandes" hidden>
+        <div class="admin-toolbar">
+          <p class="small muted" style="margin:0">Les demandes reçues via la page Entreprises. Accepter une demande crée une offre publiée sur le site.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table admin-table--wide">
+            <thead>
+              <tr>
+                <th scope="col">Référence</th>
+                <th scope="col">Établissement</th>
+                <th scope="col">Poste</th>
+                <th scope="col">Ville</th>
+                <th scope="col">Statut</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody data-requests-body></tbody>
+          </table>
+        </div>
+        <p class="admin-empty" data-requests-empty hidden>Aucune demande pour le moment.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Fiche candidat -->
+  <div class="modal fade modal-x" id="candidateModal" tabindex="-1" aria-labelledby="candidateModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px" data-cand-ref>Candidature</p>
+            <h2 class="modal-title" id="candidateModalTitle" style="font-size:1.5rem;margin:0" data-cand-name>Candidat</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body" data-cand-body></div>
+        <div class="modal-footer" style="justify-content:space-between">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-x btn-sm btn-ghost" type="button" data-set-status="pending">En attente</button>
+            <button class="btn-x btn-sm" type="button" data-set-status="accepted" style="background:var(--ok);border-color:var(--ok);color:#fff">Accepté</button>
+            <button class="btn-x btn-sm" type="button" data-set-status="refused" style="background:var(--danger);border-color:var(--danger);color:#fff">Refusé</button>
+          </div>
+          <button class="btn-x btn-sm btn-ghost" type="button" data-bs-dismiss="modal">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Édition d’une offre -->
+  <div class="modal fade modal-x" id="offerEditModal" tabindex="-1" aria-labelledby="offerEditTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="offerEditTitle" style="font-size:1.4rem;margin:0" data-offer-edit-title>Nouvelle offre</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-status" data-offer-status role="alert"></div>
+          <form data-offer-form novalidate>
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <div class="field field--full"><label for="oTitle">Intitulé du poste *</label><input class="input" id="oTitle" name="title" required></div>
+              <div class="field"><label for="oOrg">Établissement *</label><input class="input" id="oOrg" name="org" required></div>
+              <div class="field"><label for="oCity">Ville *</label><input class="input" id="oCity" name="city" required></div>
+              <div class="field"><label for="oSector">Secteur *</label>
+                <select class="select" id="oSector" name="sector" required>
+                  <option>Hôtellerie</option><option>Restauration</option><option>Tourisme</option><option>Animation</option><option>Réception</option>
+                </select>
+              </div>
+              <div class="field"><label for="oType">Type *</label>
+                <select class="select" id="oType" name="type" required><option value="stage">Stage</option><option value="emploi">Emploi</option></select>
+              </div>
+              <div class="field"><label for="oContract">Contrat *</label>
+                <select class="select" id="oContract" name="contract" required>
+                  <option>Stage</option><option>CDI</option><option>CDD</option><option>Saisonnier</option><option>Extra</option><option>Alternance</option>
+                </select>
+              </div>
+              <div class="field"><label for="oDuration">Durée</label><input class="input" id="oDuration" name="duration" placeholder="6 mois"></div>
+              <div class="field"><label for="oStart">Début</label><input class="input" id="oStart" name="start" placeholder="Février 2027"></div>
+              <div class="field"><label for="oPay">Rémunération</label><input class="input" id="oPay" name="pay" placeholder="Indemnité de stage"></div>
+              <div class="field field--full"><label for="oSummary">Description *</label><textarea class="textarea" id="oSummary" name="summary" required></textarea></div>
+              <div class="field field--full"><label for="oMissions">Missions (une par ligne)</label><textarea class="textarea" id="oMissions" name="missions" style="min-height:100px"></textarea></div>
+              <div class="field field--full"><label for="oProfile">Profil recherché (une par ligne)</label><textarea class="textarea" id="oProfile" name="profile" style="min-height:100px"></textarea></div>
+              <div class="field field--full">
+                <label class="radio-chip" style="display:inline-flex"><input type="checkbox" name="online" checked><span>Publiée en ligne</span></label>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-x btn-ghost btn-sm" type="button" data-bs-dismiss="modal">Annuler</button>
+          <button class="btn-x btn-gold btn-sm" type="button" data-save-offer>Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container-x">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="brand">
+          <img class="brand__mark" src="brand-mark-light.png" alt="" width="56" height="21">
+          <span class="brand__text">
+            <img class="brand__word" src="brand-wordmark-light.png" alt="STAGY" width="120" height="29">
+            <span class="brand__tag" style="color:rgba(250,247,241,.6)">Stages · Emploi · Hôtellerie · Tourisme</span>
+          </span>
+        </div>
+        <p class="footer__tagline">Transformez votre stage en opportunité professionnelle.</p>
+        <p class="small" style="color:rgba(250,247,241,.6);max-width:34ch">Votre partenaire pour décrocher votre opportunité de stage et d’emploi dans l’hôtellerie &amp; le tourisme.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="offres.html">Offres de stage et d’emploi</a></li>
+          <li><a href="candidature.html">Déposer une candidature</a></li>
+          <li><a href="entreprises.html">Espace entreprises</a></li>
+          <li><a href="a-propos.html">À propos de STAGY</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nos services</h4>
+        <ul>
+          <li>Accompagnement des stagiaires</li>
+          <li>Mise en relation avec les établissements</li>
+          <li>Orientation vers les opportunités adaptées</li>
+          <li>Accompagnement vers l’emploi</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer__contact">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+212522222622">0522 22 26 22</a></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:stagtech@gmail.com">stagtech@gmail.com</a></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><a href="https://instagram.com/stagy.hunter" target="_blank" rel="noopener">stagy.hunter</a></li>
+        </ul>
+        <p class="small" style="color:rgba(250,247,241,.6);margin-top:18px">149 DH par acceptation d’emploi.<br>Aucun frais avant l’acceptation d’une offre.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p style="margin:0">© <span data-year>2026</span> STAGY. Tous droits réservés.</p>
+      <div class="footer__socials">
+        <a href="tel:+212522222622" aria-label="Appeler STAGY"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+        <a href="mailto:stagtech@gmail.com" aria-label="Écrire à STAGY"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        <a href="https://instagram.com/stagy.hunter" target="_blank" rel="noopener" aria-label="Instagram stagy.hunter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <p style="margin:0"><a href="admin.html">Espace administration</a></p>
+    </div>
+  </div>
+</footer>
+<script src="bootstrap.bundle.min.js"></script>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
