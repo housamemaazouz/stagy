@@ -754,8 +754,13 @@ body.nav-open { overflow: hidden; }
 a.contact-card:hover { transform: translateY(-3px); border-color: var(--gold-200); box-shadow: var(--shadow); }
 .contact-card__icon { width: 44px; height: 44px; border-radius: 50%; background: var(--ivory-2); display: grid; place-items: center; flex: none; color: var(--navy); }
 .contact-card h3 { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-.contact-card p { font-size: 0.98rem; font-weight: 500; margin: 0; overflow-wrap: anywhere; }
-.contact-card { padding: 1.35rem 1.25rem; }
+/* Icône au-dessus du texte : l'adresse e-mail garde toute la largeur de la carte
+   et ne se coupe jamais au milieu d'un mot. */
+.contact-card { flex-direction: column; gap: 14px; padding: 1.35rem 1.25rem; }
+.contact-card p { font-size: 0.95rem; font-weight: 500; margin: 0; overflow-wrap: normal; word-break: normal; hyphens: none; white-space: nowrap; }
+@media (max-width: 420px) {
+  .contact-card p { white-space: normal; overflow-wrap: break-word; }
+}
 
 .map-placeholder {
   position: relative; border-radius: var(--radius-lg); overflow: hidden;
