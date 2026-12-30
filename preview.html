@@ -923,7 +923,13 @@ html.js .reveal[data-delay="3"].is-visible { transition-delay: 0.24s; }
    Espace administration (admin.html)
    ========================================================================== */
 
-.admin { background: var(--ivory-2); min-height: 70vh; }
+.admin { background: var(--ivory-2); min-height: 100vh; }
+body[data-page="admin"] .site-header,
+body[data-page="admin"] .footer,
+body[data-page="admin"] .skip-link { display: none; }
+body[data-page="admin"] .admin-login { padding-block: clamp(56px, 10vw, 120px); }
+body[data-page="admin"] .admin-app { min-height: 100vh; }
+body[data-page="admin"] .admin-side { top: 0; }
 
 .admin-login { padding-block: clamp(48px, 8vw, 96px); }
 .admin-login__card {
