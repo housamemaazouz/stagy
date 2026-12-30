@@ -113,7 +113,10 @@
 
         <div class="hero__art">
           <figure class="hero__photo">
-            <img src="photo-desk.jpg" alt="Cloche de réception en laiton sur le comptoir d’un hôtel" width="300" height="292" loading="eager">
+            <picture>
+              <source srcset="photo-desk.webp" type="image/webp">
+              <img src="photo-desk.jpg" alt="Cloche de réception en laiton sur le comptoir d’un hôtel" width="262" height="254" loading="eager" fetchpriority="high">
+            </picture>
           </figure>
           <div class="hero__float">
             <p>Des opportunités pour aujourd’hui et pour demain.</p>
@@ -233,6 +236,7 @@
       <div class="offers-grid" data-featured-offers>
         <!-- rempli par app.js -->
       </div>
+      <p class="small muted" style="margin-top:22px">Offres d’exemple, à remplacer par les postes réellement ouverts chez vos établissements partenaires.</p>
     </div>
   </section>
 
@@ -286,6 +290,7 @@
           <li><a href="candidature.html">Déposer une candidature</a></li>
           <li><a href="entreprises.html">Espace entreprises</a></li>
           <li><a href="a-propos.html">À propos de STAGY</a></li>
+          <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -315,7 +320,12 @@
         <a href="mailto:stagtech@gmail.com" aria-label="Écrire à STAGY"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
         <a href="https://instagram.com/stagy.hunter" target="_blank" rel="noopener" aria-label="Instagram stagy.hunter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
-      <p style="margin:0"><a href="admin.html">Espace administration</a></p>
+      <p style="margin:0;display:flex;gap:16px;flex-wrap:wrap">
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="conditions.html">Conditions d’utilisation</a>
+        <a href="faq.html">FAQ</a>
+        <a href="admin.html">Administration</a>
+      </p>
     </div>
   </div>
 </footer>

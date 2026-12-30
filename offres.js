@@ -61,6 +61,20 @@
     return copy;
   }
 
+  function skeleton(n) {
+    var out = '';
+    for (var i = 0; i < n; i++) {
+      out += '<div class="skeleton-card" aria-hidden="true">' +
+        '<div class="sk-line sk-line--sm"></div>' +
+        '<div class="sk-line sk-line--lg"></div>' +
+        '<div class="sk-line sk-line--md"></div>' +
+        '<div class="sk-line sk-line--md"></div>' +
+        '<div class="sk-line sk-line--sm"></div>' +
+      '</div>';
+    }
+    return out;
+  }
+
   function render() {
     var grid = document.querySelector('[data-offers-grid]');
     var empty = document.querySelector('[data-offers-empty]');
@@ -105,42 +119,7 @@
   /* ---------------- Détail d'une offre ---------------- */
 
   S.openOffer = function (id) {
-    var offer = STORE.getOffer(id);
-    if (!offer) { return; }
-    var modalEl = document.getElementById('offerModal');
-    if (!modalEl || !window.bootstrap) { return; }
-
-    document.querySelector('[data-offer-type]').textContent = S.typeLabel(offer.type) + ' · ' + offer.sector;
-    document.getElementById('offerModalTitle').textContent = offer.title;
-    document.querySelector('[data-offer-org]').textContent = offer.org + ' — ' + offer.city;
-
-    var body = document.querySelector('[data-offer-body]');
-    var missions = (offer.missions || []).length
-      ? '<h3 style="font-size:1rem;font-family:var(--font-body);font-weight:600;margin:0 0 10px">Missions</h3><ul class="detail-list">' +
-        offer.missions.map(function (m) { return '<li>' + S.esc(m) + '</li>'; }).join('') + '</ul>'
-      : '';
-    var profile = (offer.profile || []).length
-      ? '<h3 style="font-size:1rem;font-family:var(--font-body);font-weight:600;margin:0 0 10px">Profil recherché</h3><ul class="detail-list">' +
-        offer.profile.map(function (p) { return '<li>' + S.esc(p) + '</li>'; }).join('') + '</ul>'
-      : '';
-
-    body.innerHTML =
-      '<p style="font-size:1rem;color:var(--muted);margin-bottom:0">' + S.esc(offer.summary) + '</p>' +
-      '<dl class="detail-meta">' +
-        '<div><dt>Contrat</dt><dd>' + S.esc(offer.contract) + '</dd></div>' +
-        '<div><dt>Durée</dt><dd>' + S.esc(offer.duration || 'À définir') + '</dd></div>' +
-        '<div><dt>Début</dt><dd>' + S.esc(offer.start || 'À définir') + '</dd></div>' +
-        '<div><dt>Rémunération</dt><dd>' + S.esc(offer.pay || 'À définir') + '</dd></div>' +
-        '<div><dt>Ville</dt><dd>' + S.esc(offer.city) + '</dd></div>' +
-        '<div><dt>Publiée le</dt><dd>' + S.formatDate(offer.published) + '</dd></div>' +
-      '</dl>' + missions + profile +
-      '<p class="small muted" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">STAGY accompagne votre candidature pour cette offre. Les 149 DH ne sont demandés qu’à l’acceptation d’un emploi.</p>';
-
-    var apply = document.querySelector('[data-offer-apply]');
-    if (apply) { apply.setAttribute('href', 'candidature.html?offre=' + encodeURIComponent(offer.id)); }
-
-    var modal = window.bootstrap.Modal.getOrCreateInstance(modalEl);
-    modal.show();
+    window.location.href = 'offre.html?id=' + encodeURIComponent(id);
   };
 
   /* ---------------- Initialisation ---------------- */
@@ -158,14 +137,17 @@
       });
     }
     readForm();
-    render();
+    var grid0 = document.querySelector('[data-offers-grid]');
+    if (grid0 && !grid0.dataset.painted) {
+      grid0.innerHTML = skeleton(6);
+      setTimeout(function () { grid0.dataset.painted = '1'; render(); }, 220);
+    } else {
+      render();
+    }
 
-    /* Lien direct vers une offre : offres.html?offre=ID */
+    /* Lien direct depuis l'ancienne adresse ?offre=ID : on redirige vers la fiche */
     var params = new URLSearchParams(window.location.search);
     var id = params.get('offre');
-    if (id && !document.body.dataset.deepLinked) {
-      document.body.dataset.deepLinked = '1';
-      S.openOffer(id);
-    }
+    if (id) { S.openOffer(id); }
   };
 })();

@@ -296,6 +296,30 @@
     if (empty) { empty.hidden = list.length > 0; }
   }
 
+  /* ---------------- Export CSV ---------------- */
+
+  function exportCandidates() {
+    var rows = STORE.getCandidates();
+    var head = ['Reference', 'Nom', 'Prenom', 'Email', 'Telephone', 'Ville', 'Specialite', 'Niveau', 'Type', 'Statut', 'Offre', 'CV', 'Recue le'];
+    var csv = [head.join(';')];
+    rows.forEach(function (c) {
+      var offer = c.offerId ? STORE.getOffer(c.offerId) : null;
+      csv.push([
+        c.ref, c.lastName, c.firstName, c.email, c.phone, c.city, c.specialty, c.level,
+        c.type, (STATUS[c.status] || STATUS.pending).label,
+        offer ? offer.title : 'Spontanee', c.cvName || '', S.formatDateShort(c.createdAt)
+      ].map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(';'));
+    });
+    var blob = new Blob(['\ufeff' + csv.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stagy-candidatures-' + STORE.todayISO() + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    S.toast(rows.length + ' candidature(s) exportée(s) en CSV.');
+  }
+
   /* ---------------- Rendu global ---------------- */
 
   function renderAll() {
@@ -324,18 +348,25 @@
           box.textContent = 'Renseignez l’adresse e-mail et le mot de passe de démonstration.';
           return;
         }
-        if (STORE.login(email.value, password.value)) {
-          box.className = 'form-status';
-          box.textContent = '';
-          showApp();
-          setPanel('dashboard');
-          S.toast('Connecté à l’espace d’administration.');
-        } else {
+        STORE.login(email.value, password.value).then(function (result) {
+          if (result.ok) {
+            box.className = 'form-status';
+            box.textContent = '';
+            showApp();
+            setPanel('dashboard');
+            S.toast('Connecté à l’espace de gestion.');
+            return;
+          }
           box.className = 'form-status is-error';
-          box.textContent = 'Identifiants incorrects. Utilisez admin@stagy.ma / stagy2026 pour la démonstration.';
+          if (result.locked) {
+            box.textContent = 'Trop de tentatives. Réessayez dans ' + result.minutes + ' minute(s).';
+          } else {
+            box.textContent = 'Identifiants incorrects. Identifiants de démonstration : admin@stagy.ma / stagy2026.' +
+              (typeof result.remaining === 'number' ? ' (' + result.remaining + ' tentative(s) restante(s))' : '');
+          }
           password.value = '';
           password.focus();
-        }
+        });
       });
 
       document.addEventListener('click', function (e) {
@@ -400,6 +431,11 @@
       if (filter) { filter.addEventListener('change', function () { ui.candidateFilter = filter.value; renderCandidates(); }); }
       var offerSearch = document.querySelector('[data-offer-search]');
       if (offerSearch) { offerSearch.addEventListener('input', function () { ui.offerSearch = offerSearch.value; renderOffers(); }); }
+
+      var exportBtn = document.querySelector('[data-export-csv]');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () { exportCandidates(); });
+      }
     }
 
     if (STORE.isLoggedIn()) { showApp(); setPanel('dashboard'); }

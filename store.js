@@ -366,14 +366,66 @@ window.STAGY_STORE = (function () {
 
   /* ---------------- Session administrateur ---------------- */
 
-  var DEMO_LOGIN = { email: 'admin@stagy.ma', password: 'stagy2026' };
+  /* Identifiants de démonstration.
+     Le mot de passe n'est pas stocké en clair : on compare des empreintes SHA-256.
+     Démo : admin@stagy.ma / stagy2026 — à remplacer par une vraie authentification
+     côté serveur (voir README, section « Ce qu'il faudrait pour un vrai back-office »). */
+  var DEMO_LOGIN = {
+    email: 'admin@stagy.ma',
+    salt: 'stagy-demo-2026',
+    hash: '2aa48b86d81b204bc86fdc423024749cb78ca1fcbd934d1e556107b734ba9679'
+  };
+  var SESSION_MINUTES = 30;
+  var MAX_ATTEMPTS = 5;
+  var LOCK_MINUTES = 5;
+  var K_ATTEMPTS = PREFIX + 'attempts';
+
+  function sha256(text) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+      });
+    }
+    /* Repli (navigateur ancien) : comparaison directe, moins sûr. */
+    return Promise.resolve('plain:' + text);
+  }
+
+  function attempts() {
+    return read(K_ATTEMPTS) || { count: 0, until: 0 };
+  }
+
+  function lockRemaining() {
+    var a = attempts();
+    if (a.until && a.until > Date.now()) {
+      return Math.ceil((a.until - Date.now()) / 60000);
+    }
+    return 0;
+  }
 
   function login(email, password) {
-    var ok = String(email).trim().toLowerCase() === DEMO_LOGIN.email && password === DEMO_LOGIN.password;
-    if (ok) {
-      write(K_SESSION, { email: DEMO_LOGIN.email, at: new Date().toISOString() });
+    var wait = lockRemaining();
+    if (wait > 0) {
+      return Promise.resolve({ ok: false, locked: true, minutes: wait });
     }
-    return ok;
+    var mail = String(email).trim().toLowerCase();
+    return sha256(DEMO_LOGIN.salt + password).then(function (digest) {
+      var ok = mail === DEMO_LOGIN.email && (digest === DEMO_LOGIN.hash || digest === 'plain:' + password);
+      if (ok) {
+        write(K_ATTEMPTS, { count: 0, until: 0 });
+        write(K_SESSION, { email: DEMO_LOGIN.email, at: Date.now(), expires: Date.now() + SESSION_MINUTES * 60000 });
+        return { ok: true };
+      }
+      var a = attempts();
+      a.count = (a.count || 0) + 1;
+      if (a.count >= MAX_ATTEMPTS) {
+        a.until = Date.now() + LOCK_MINUTES * 60000;
+        a.count = 0;
+      }
+      write(K_ATTEMPTS, a);
+      return { ok: false, remaining: Math.max(0, MAX_ATTEMPTS - a.count) };
+    });
   }
 
   function logout() {
@@ -383,7 +435,10 @@ window.STAGY_STORE = (function () {
   }
 
   function isLoggedIn() {
-    return !!read(K_SESSION);
+    var s = read(K_SESSION);
+    if (!s) { return false; }
+    if (s.expires && s.expires < Date.now()) { logout(); return false; }
+    return true;
   }
 
   function session() {
@@ -447,6 +502,7 @@ window.STAGY_STORE = (function () {
     setRequestStatus: setRequestStatus,
     publishRequest: publishRequest,
     login: login,
+    lockRemaining: lockRemaining,
     logout: logout,
     isLoggedIn: isLoggedIn,
     session: session

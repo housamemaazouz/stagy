@@ -86,10 +86,10 @@
         <div>
           <nav class="breadcrumb-x" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Candidature</span></nav>
           <p class="eyebrow">Candidature</p>
-          <h1>Déposez votre candidature en quelques minutes</h1>
+          <h1>Déposez votre candidature en quatre étapes</h1>
         </div>
         <div>
-          <p class="lead">Un seul formulaire pour les stages et les emplois. Nous étudions chaque profil et revenons vers vous avec des établissements adaptés à votre parcours.</p>
+          <p class="lead">Un seul formulaire pour les stages et les emplois. Comptez cinq minutes : vos coordonnées, votre formation, le type d’opportunité recherchée, puis votre CV.</p>
         </div>
       </div>
     </div>
@@ -98,158 +98,189 @@
   <section class="section">
     <div class="container-x">
       <div class="grid" style="grid-template-columns:1.55fr 1fr;gap:40px;align-items:start" data-apply-layout>
-        <!-- Formulaire -->
         <div>
           <div class="form-card" data-apply-form-wrap>
-            <div class="form-progress" aria-hidden="true">
-              <span class="form-progress__label" data-progress-label>0 % complété</span>
-              <span class="form-progress__bar"><span class="form-progress__fill" data-progress-fill></span></span>
-            </div>
-
-            <h2 style="font-size:1.5rem;margin-bottom:8px">Vos informations</h2>
-            <p class="muted" style="margin-bottom:28px">Les champs marqués d’un astérisque sont obligatoires. Vos données servent uniquement à traiter votre candidature.</p>
+            <ol class="stepper" data-stepper>
+              <li class="stepper__item is-active" data-step-dot="1">
+                <span class="stepper__num">1</span>
+                <span class="stepper__label">Vos coordonnées</span>
+              </li>
+              <li class="stepper__item" data-step-dot="2">
+                <span class="stepper__num">2</span>
+                <span class="stepper__label">Formation &amp; expérience</span>
+              </li>
+              <li class="stepper__item" data-step-dot="3">
+                <span class="stepper__num">3</span>
+                <span class="stepper__label">Type d’opportunité</span>
+              </li>
+              <li class="stepper__item" data-step-dot="4">
+                <span class="stepper__num">4</span>
+                <span class="stepper__label">CV et envoi</span>
+              </li>
+            </ol>
 
             <div class="form-status" data-form-status role="alert"></div>
 
             <form data-apply-form novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="firstName">Prénom <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="firstName" name="firstName" type="text" autocomplete="given-name" required aria-describedby="firstName-error">
-                  <span class="field-error" id="firstName-error"></span>
-                </div>
-                <div class="field">
-                  <label for="lastName">Nom <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="lastName" name="lastName" type="text" autocomplete="family-name" required aria-describedby="lastName-error">
-                  <span class="field-error" id="lastName-error"></span>
-                </div>
-                <div class="field">
-                  <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="prenom.nom@exemple.com" required aria-describedby="email-error">
-                  <span class="field-error" id="email-error"></span>
-                </div>
-                <div class="field">
-                  <label for="phone">Téléphone <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required aria-describedby="phone-error phone-hint">
-                  <span class="hint" id="phone-hint">Format marocain, avec ou sans indicatif.</span>
-                  <span class="field-error" id="phone-error"></span>
-                </div>
-                <div class="field">
-                  <label for="city">Ville <span class="req" aria-hidden="true">*</span></label>
-                  <input class="input" id="city" name="city" type="text" list="cities" autocomplete="address-level2" placeholder="Casablanca" required aria-describedby="city-error">
-                  <datalist id="cities">
-                    <option value="Casablanca"></option>
-                    <option value="Rabat"></option>
-                    <option value="Marrakech"></option>
-                    <option value="Agadir"></option>
-                    <option value="Tanger"></option>
-                    <option value="Fès"></option>
-                    <option value="Essaouira"></option>
-                    <option value="El Jadida"></option>
-                  </datalist>
-                  <span class="field-error" id="city-error"></span>
-                </div>
-                <div class="field">
-                  <label for="specialty">Spécialité <span class="req" aria-hidden="true">*</span></label>
-                  <select class="select" id="specialty" name="specialty" required aria-describedby="specialty-error">
-                    <option value="">Choisir une spécialité</option>
-                    <option>Réception / Front office</option>
-                    <option>Service en salle</option>
-                    <option>Cuisine / Pâtisserie</option>
-                    <option>Étages / Housekeeping</option>
-                    <option>Animation</option>
-                    <option>Tourisme / Réservations</option>
-                    <option>Management hôtelier</option>
-                    <option>Autre</option>
-                  </select>
-                  <span class="field-error" id="specialty-error"></span>
-                </div>
-                <div class="field">
-                  <label for="level">Niveau d’expérience <span class="req" aria-hidden="true">*</span></label>
-                  <select class="select" id="level" name="level" required aria-describedby="level-error">
-                    <option value="">Choisir un niveau</option>
-                    <option>Débutant (moins d’un an)</option>
-                    <option>1 à 2 ans d’expérience</option>
-                    <option>3 à 5 ans d’expérience</option>
-                    <option>Plus de 5 ans / encadrement</option>
-                  </select>
-                  <span class="field-error" id="level-error"></span>
-                </div>
-                <div class="field">
-                  <label for="offer">Offre concernée <span class="muted small" style="font-weight:400">(facultatif)</span></label>
-                  <select class="select" id="offer" name="offer" aria-describedby="offer-hint">
-                    <option value="">Candidature spontanée</option>
-                  </select>
-                  <span class="hint" id="offer-hint">Laissez vide pour une candidature spontanée.</span>
-                </div>
-
-                <div class="field field--full">
-                  <span class="label" id="type-label">Type recherché <span class="req" aria-hidden="true">*</span></span>
-                  <div class="radio-row" role="radiogroup" aria-labelledby="type-label" aria-describedby="type-error">
-                    <label class="radio-chip"><input type="radio" name="type" value="Stage" required><span>Stage</span></label>
-                    <label class="radio-chip"><input type="radio" name="type" value="Emploi"><span>Emploi</span></label>
-                    <label class="radio-chip"><input type="radio" name="type" value="Les deux"><span>Les deux</span></label>
+              <!-- Étape 1 -->
+              <fieldset class="step-panel is-active" data-step="1">
+                <legend class="visually-hidden">Vos coordonnées</legend>
+                <h2 class="step-panel__title">Qui êtes-vous ?</h2>
+                <p class="muted step-panel__intro">Ces informations nous permettent de vous recontacter au sujet de votre dossier.</p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="firstName">Prénom <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="firstName" name="firstName" type="text" autocomplete="given-name" required aria-describedby="firstName-error">
+                    <span class="field-error" id="firstName-error"></span>
                   </div>
-                  <span class="field-error" id="type-error"></span>
-                </div>
-
-                <div class="field field--full">
-                  <label for="message">Votre message <span class="req" aria-hidden="true">*</span></label>
-                  <textarea class="textarea" id="message" name="message" required aria-describedby="message-error message-hint" placeholder="Présentez votre parcours en quelques lignes : formation, expériences, disponibilité."></textarea>
-                  <span class="hint" id="message-hint">20 caractères minimum. <span data-char-count>0</span> caractères.</span>
-                  <span class="field-error" id="message-error"></span>
-                </div>
-
-                <div class="field field--full">
-                  <span class="label" id="cv-label">Votre CV (PDF)</span>
-                  <div class="dropzone" data-dropzone tabindex="0" role="button" aria-labelledby="cv-label" aria-describedby="cv-hint cv-error">
-                    <span class="dropzone__icon" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg>
-                    </span>
-                    <strong>Déposez votre CV ici ou cliquez pour choisir un fichier</strong>
-                    <span id="cv-hint">PDF uniquement, 2 Mo maximum.</span>
-                    <input type="file" id="cv" name="cv" accept="application/pdf,.pdf" class="visually-hidden" aria-describedby="cv-hint cv-error">
+                  <div class="field">
+                    <label for="lastName">Nom <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="lastName" name="lastName" type="text" autocomplete="family-name" required aria-describedby="lastName-error">
+                    <span class="field-error" id="lastName-error"></span>
                   </div>
-                  <div data-file-slot></div>
-                  <span class="field-error" id="cv-error"></span>
+                  <div class="field">
+                    <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="prenom.nom@exemple.com" required aria-describedby="email-error">
+                    <span class="field-error" id="email-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Téléphone <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required aria-describedby="phone-error phone-hint">
+                    <span class="hint" id="phone-hint">Format marocain, avec ou sans indicatif.</span>
+                    <span class="field-error" id="phone-error"></span>
+                  </div>
+                  <div class="field field--full">
+                    <label for="city">Ville <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="city" name="city" type="text" list="cities" autocomplete="address-level2" placeholder="Casablanca" required aria-describedby="city-error">
+                    <datalist id="cities">
+                      <option value="Casablanca"></option>
+                      <option value="Rabat"></option>
+                      <option value="Marrakech"></option>
+                      <option value="Agadir"></option>
+                      <option value="Tanger"></option>
+                      <option value="Fès"></option>
+                      <option value="Essaouira"></option>
+                      <option value="El Jadida"></option>
+                    </datalist>
+                    <span class="field-error" id="city-error"></span>
+                  </div>
                 </div>
-              </div>
+              </fieldset>
 
-              <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px">
-                <button class="btn-x btn-gold" type="submit" data-submit>
+              <!-- Étape 2 -->
+              <fieldset class="step-panel" data-step="2" hidden>
+                <legend class="visually-hidden">Formation et expérience</legend>
+                <h2 class="step-panel__title">Votre formation et votre expérience</h2>
+                <p class="muted step-panel__intro">C’est ce qui nous permet de vous proposer les postes où vous serez à l’aise.</p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="specialty">Spécialité <span class="req" aria-hidden="true">*</span></label>
+                    <select class="select" id="specialty" name="specialty" required aria-describedby="specialty-error">
+                      <option value="">Choisir une spécialité</option>
+                      <option>Réception / Front office</option>
+                      <option>Service en salle</option>
+                      <option>Cuisine / Pâtisserie</option>
+                      <option>Étages / Housekeeping</option>
+                      <option>Animation</option>
+                      <option>Tourisme / Réservations</option>
+                      <option>Management hôtelier</option>
+                      <option>Autre</option>
+                    </select>
+                    <span class="field-error" id="specialty-error"></span>
+                  </div>
+                  <div class="field field--full">
+                    <span class="label" id="level-label">Niveau d’expérience <span class="req" aria-hidden="true">*</span></span>
+                    <div class="radio-row" role="radiogroup" aria-labelledby="level-label" aria-describedby="level-error">
+                      <label class="radio-chip"><input type="radio" name="level" value="Débutant (moins d’un an)" required><span>Débutant</span></label>
+                      <label class="radio-chip"><input type="radio" name="level" value="1 à 2 ans d’expérience"><span>1 à 2 ans</span></label>
+                      <label class="radio-chip"><input type="radio" name="level" value="3 à 5 ans d’expérience"><span>3 à 5 ans</span></label>
+                      <label class="radio-chip"><input type="radio" name="level" value="Plus de 5 ans / encadrement"><span>5 ans et +</span></label>
+                    </div>
+                    <span class="field-error" id="level-error"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Étape 3 -->
+              <fieldset class="step-panel" data-step="3" hidden>
+                <legend class="visually-hidden">Type d’opportunité</legend>
+                <h2 class="step-panel__title">Ce que vous cherchez</h2>
+                <p class="muted step-panel__intro">Stage, emploi, ou les deux : vous pourrez préciser l’offre à l’étape suivante.</p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <span class="label" id="type-label">Type recherché <span class="req" aria-hidden="true">*</span></span>
+                    <div class="radio-row" role="radiogroup" aria-labelledby="type-label" aria-describedby="type-error">
+                      <label class="radio-chip"><input type="radio" name="type" value="Stage" required><span>Stage</span></label>
+                      <label class="radio-chip"><input type="radio" name="type" value="Emploi"><span>Emploi</span></label>
+                      <label class="radio-chip"><input type="radio" name="type" value="Les deux"><span>Les deux</span></label>
+                    </div>
+                    <span class="field-error" id="type-error"></span>
+                  </div>
+                  <div class="field field--full">
+                    <label for="offer">Offre concernée <span class="muted small" style="font-weight:400">(facultatif)</span></label>
+                    <select class="select" id="offer" name="offer" aria-describedby="offer-hint">
+                      <option value="">Candidature spontanée</option>
+                    </select>
+                    <span class="hint" id="offer-hint">Laissez vide pour une candidature spontanée.</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Étape 4 -->
+              <fieldset class="step-panel" data-step="4" hidden>
+                <legend class="visually-hidden">CV et envoi</legend>
+                <h2 class="step-panel__title">Votre message et votre CV</h2>
+                <p class="muted step-panel__intro">Dites-nous en quelques lignes ce qui motive votre candidature.</p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="message">Votre message <span class="req" aria-hidden="true">*</span></label>
+                    <textarea class="textarea" id="message" name="message" required aria-describedby="message-error message-hint" placeholder="Présentez votre parcours en quelques lignes : formation, expériences, disponibilité."></textarea>
+                    <span class="hint" id="message-hint">20 caractères minimum. <span data-char-count>0</span> caractères.</span>
+                    <span class="field-error" id="message-error"></span>
+                  </div>
+
+                  <div class="field field--full">
+                    <span class="label" id="cv-label">Votre CV (PDF)</span>
+                    <div class="dropzone" data-dropzone tabindex="0" role="button" aria-labelledby="cv-label" aria-describedby="cv-hint cv-error">
+                      <span class="dropzone__icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg>
+                      </span>
+                      <strong>Déposez votre CV ici ou cliquez pour choisir un fichier</strong>
+                      <span id="cv-hint">PDF uniquement, 2 Mo maximum.</span>
+                      <input type="file" id="cv" name="cv" accept="application/pdf,.pdf" class="visually-hidden" aria-describedby="cv-hint cv-error">
+                    </div>
+                    <div data-file-slot></div>
+                    <span class="field-error" id="cv-error"></span>
+                  </div>
+
+                  <div class="field field--full">
+                    <label class="consent" for="consent">
+                      <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                      <span>J’accepte que STAGY conserve ces informations et mon CV pour traiter ma candidature et me contacter. J’ai lu la <a href="confidentialite.html">politique de confidentialité</a> et je sais que je peux demander la suppression de mon dossier à tout moment. <span class="req" aria-hidden="true">*</span></span>
+                    </label>
+                    <span class="field-error" id="consent-error"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="step-nav">
+                <button class="btn-x btn-ghost" type="button" data-step-prev hidden>Précédent</button>
+                <span class="step-nav__spacer"></span>
+                <button class="btn-x btn-navy" type="button" data-step-next>Continuer</button>
+                <button class="btn-x btn-gold" type="submit" data-submit hidden>
                   Envoyer ma candidature
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
-                <p class="small muted" style="margin:0">Aucun frais avant l’acceptation d’une offre d’emploi.</p>
               </div>
+              <p class="small muted" style="margin-top:14px">Aucun frais avant l’acceptation d’une offre d’emploi.</p>
             </form>
-          </div>
-
-          <!-- Confirmation -->
-          <div class="form-card success-card" data-apply-success hidden>
-            <div class="success-badge" aria-hidden="true">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            </div>
-            <p class="eyebrow" style="justify-content:center">Candidature envoyée</p>
-            <h2 style="font-size:1.7rem">Merci, votre dossier est bien arrivé</h2>
-            <p class="muted" style="max-width:46ch;margin-inline:auto">Notre équipe étudie votre candidature et revient vers vous sous 72 heures ouvrées avec les établissements qui correspondent à votre profil.</p>
-            <div class="ref-box">
-              <span>Numéro de suivi</span>
-              <strong data-ref>STG-2026-0000</strong>
-            </div>
-            <dl class="recap" data-recap></dl>
-            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px">
-              <a class="btn-x btn-navy" href="offres.html">Voir les offres</a>
-              <button class="btn-x btn-ghost" type="button" data-apply-again>Déposer une autre candidature</button>
-            </div>
           </div>
         </div>
 
-        <!-- Colonne latérale -->
         <aside style="display:grid;gap:20px">
           <div class="aside-card aside-card--navy">
             <p class="eyebrow">Ce qui se passe ensuite</p>
-            <ol class="aside-list" style="list-style:none;counter-reset:none">
+            <ol class="aside-list" style="list-style:none">
               <li><span class="num">1</span><span>Nous vérifions votre dossier et votre CV sous 72 heures ouvrées.</span></li>
               <li><span class="num">2</span><span>Nous vous proposons les établissements adaptés à votre profil et à votre ville.</span></li>
               <li><span class="num">3</span><span>Nous préparons l’entretien avec vous, puis vous rencontrez l’établissement.</span></li>
@@ -267,11 +298,9 @@
           </div>
 
           <div class="aside-card">
-            <h3 style="font-size:1.05rem;margin-bottom:8px">Vous êtes un établissement ?</h3>
-            <p class="small muted" style="margin-bottom:14px">Publiez vos offres de stage et d’emploi et recevez des candidatures déjà accompagnées.</p>
-            <a class="link-arrow" href="entreprises.html">Publier une offre
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
+            <h3 style="font-size:1.05rem;margin-bottom:8px">Vos données</h3>
+            <p class="small muted" style="margin-bottom:14px">Elles servent uniquement à traiter votre candidature. Vous pouvez demander leur suppression à tout moment.</p>
+            <a class="link-arrow" href="confidentialite.html">Politique de confidentialité</a>
           </div>
         </aside>
       </div>
@@ -300,6 +329,7 @@
           <li><a href="candidature.html">Déposer une candidature</a></li>
           <li><a href="entreprises.html">Espace entreprises</a></li>
           <li><a href="a-propos.html">À propos de STAGY</a></li>
+          <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -329,7 +359,12 @@
         <a href="mailto:stagtech@gmail.com" aria-label="Écrire à STAGY"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
         <a href="https://instagram.com/stagy.hunter" target="_blank" rel="noopener" aria-label="Instagram stagy.hunter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
-      <p style="margin:0"><a href="admin.html">Espace administration</a></p>
+      <p style="margin:0;display:flex;gap:16px;flex-wrap:wrap">
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="conditions.html">Conditions d’utilisation</a>
+        <a href="faq.html">FAQ</a>
+        <a href="admin.html">Administration</a>
+      </p>
     </div>
   </div>
 </footer>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STAGY — Page Candidature : validation, CV, enregistrement
+   STAGY — Page Candidature : formulaire en trois étapes, CV, consentement
    ========================================================================== */
 (function () {
   'use strict';
@@ -7,77 +7,71 @@
   var S = window.STAGY;
   var STORE = window.STAGY_STORE;
   var MAX_CV = 2 * 1024 * 1024; /* 2 Mo */
+  var TOTAL_STEPS = 4;
 
   var cvFile = null;
+  var currentStep = 1;
+
+  var STEP_FIELDS = {
+    1: ['firstName', 'lastName', 'email', 'phone', 'city'],
+    2: ['specialty'],
+    3: [],
+    4: ['message']
+  };
 
   function field(name) { return document.querySelector('[data-apply-form] [name="' + name + '"]'); }
-
   function wrapOf(el) { return el ? el.closest('.field') : null; }
 
   function setError(el, message) {
-    var field = wrapOf(el);
-    if (!field) { return; }
-    field.classList.add('has-error');
-    field.classList.remove('is-valid');
-    var err = field.querySelector('.field-error');
+    var wrap = wrapOf(el);
+    if (!wrap) { return; }
+    wrap.classList.add('has-error');
+    wrap.classList.remove('is-valid');
+    var err = wrap.querySelector('.field-error');
     if (err) { err.textContent = message; }
-    if (el.id) {
-      var described = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
-      var errId = el.id + '-error';
-      if (described.indexOf(errId) === -1) { described.push(errId); }
-      el.setAttribute('aria-describedby', described.join(' '));
-      el.setAttribute('aria-invalid', 'true');
-    }
+    el.setAttribute('aria-invalid', 'true');
   }
 
   function clearError(el) {
-    var field = wrapOf(el);
-    if (!field) { return; }
-    field.classList.remove('has-error');
-    var err = field.querySelector('.field-error');
+    var wrap = wrapOf(el);
+    if (!wrap) { return; }
+    wrap.classList.remove('has-error');
+    var err = wrap.querySelector('.field-error');
     if (err) { err.textContent = ''; }
-    if (el.getAttribute('aria-invalid')) { el.removeAttribute('aria-invalid'); }
+    el.removeAttribute('aria-invalid');
   }
 
   function markValid(el) {
-    var field = wrapOf(el);
-    if (!field) { return; }
-    field.classList.add('is-valid');
+    var wrap = wrapOf(el);
+    if (wrap) { wrap.classList.add('is-valid'); }
   }
 
   var RULES = {
     firstName: function (v) {
       if (!v.trim()) { return 'Merci d’indiquer votre prénom.'; }
-      if (v.trim().length < 2) { return 'Le prénom doit contenir au moins 2 caractères.'; }
-      return '';
+      return v.trim().length < 2 ? 'Le prénom doit contenir au moins 2 caractères.' : '';
     },
     lastName: function (v) {
       if (!v.trim()) { return 'Merci d’indiquer votre nom.'; }
-      if (v.trim().length < 2) { return 'Le nom doit contenir au moins 2 caractères.'; }
-      return '';
+      return v.trim().length < 2 ? 'Le nom doit contenir au moins 2 caractères.' : '';
     },
     email: function (v) {
       if (!v.trim()) { return 'Merci d’indiquer votre adresse e-mail.'; }
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim())) { return 'Cette adresse e-mail ne semble pas valide (exemple : prenom.nom@exemple.com).'; }
-      return '';
+      return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()) ? '' : 'Cette adresse e-mail ne semble pas valide (exemple : prenom.nom@exemple.com).';
     },
     phone: function (v) {
       var digits = v.replace(/[\s.\-()]/g, '');
       if (!digits) { return 'Merci d’indiquer un numéro de téléphone.'; }
-      if (!/^(\+212|00212|0)[5-7]\d{8}$/.test(digits)) { return 'Numéro invalide. Exemple : 06 12 34 56 78 ou +212 6 12 34 56 78.'; }
-      return '';
+      return /^(\+212|00212|0)[5-7]\d{8}$/.test(digits) ? '' : 'Numéro invalide. Exemple : 06 12 34 56 78 ou +212 6 12 34 56 78.';
     },
     city: function (v) {
       if (!v.trim()) { return 'Merci d’indiquer votre ville.'; }
-      if (v.trim().length < 2) { return 'Le nom de la ville est trop court.'; }
-      return '';
+      return v.trim().length < 2 ? 'Le nom de la ville est trop court.' : '';
     },
     specialty: function (v) { return v ? '' : 'Choisissez votre spécialité.'; },
-    level: function (v) { return v ? '' : 'Choisissez votre niveau d’expérience.'; },
     message: function (v) {
       if (!v.trim()) { return 'Merci d’écrire quelques lignes de présentation.'; }
-      if (v.trim().length < 20) { return 'Votre message doit contenir au moins 20 caractères (' + v.trim().length + ' pour le moment).'; }
-      return '';
+      return v.trim().length < 20 ? 'Votre message doit contenir au moins 20 caractères (' + v.trim().length + ' pour le moment).' : '';
     }
   };
 
@@ -102,10 +96,31 @@
     return true;
   }
 
+  function validateLevel() {
+    var checked = document.querySelector('[data-apply-form] [name="level"]:checked');
+    var first = document.querySelector('[data-apply-form] [name="level"]');
+    if (!checked) {
+      setError(first, 'Indiquez votre niveau d’expérience.');
+      return false;
+    }
+    clearError(first);
+    return true;
+  }
+
+  function validateConsent() {
+    var box = document.getElementById('consent');
+    if (!box) { return true; }
+    if (!box.checked) {
+      setError(box, 'Merci de cocher cette case : sans votre accord, nous ne pouvons pas traiter votre candidature.');
+      return false;
+    }
+    clearError(box);
+    return true;
+  }
+
   function validateCv() {
     var input = document.getElementById('cv');
-    if (!input) { return true; }
-    if (!cvFile) { clearError(input); return true; }
+    if (!input || !cvFile) { if (input) { clearError(input); } return true; }
     if (cvFile.type !== 'application/pdf' && !/\.pdf$/i.test(cvFile.name)) {
       setError(input, 'Le CV doit être un fichier PDF.');
       return false;
@@ -118,20 +133,68 @@
     return true;
   }
 
-  function updateProgress() {
-    var names = ['firstName', 'lastName', 'email', 'phone', 'city', 'specialty', 'level', 'message'];
-    var total = names.length + 1;
-    var done = 0;
-    names.forEach(function (n) {
-      var el = field(n);
-      if (el && el.value.trim() && (!RULES[n] || !RULES[n](el.value))) { done++; }
+  function validateStep(step) {
+    var ok = true;
+    var firstInvalid = null;
+    (STEP_FIELDS[step] || []).forEach(function (name) {
+      if (!validateField(name)) {
+        ok = false;
+        if (!firstInvalid) { firstInvalid = field(name); }
+      }
     });
-    if (document.querySelector('[data-apply-form] [name="type"]:checked')) { done++; }
-    var pct = Math.round((done / total) * 100);
-    var fill = document.querySelector('[data-progress-fill]');
-    var label = document.querySelector('[data-progress-label]');
-    if (fill) { fill.style.width = pct + '%'; }
-    if (label) { label.textContent = pct + ' % complété'; }
+    if (step === 2 && !validateLevel()) {
+      ok = false;
+      if (!firstInvalid) { firstInvalid = document.querySelector('[data-apply-form] [name="level"]'); }
+    }
+    if (step === 3 && !validateType()) {
+      ok = false;
+      if (!firstInvalid) { firstInvalid = document.querySelector('[data-apply-form] [name="type"]'); }
+    }
+    if (step === 4) {
+      if (!validateCv()) { ok = false; if (!firstInvalid) { firstInvalid = document.getElementById('cv'); } }
+      if (!validateConsent()) { ok = false; if (!firstInvalid) { firstInvalid = document.getElementById('consent'); } }
+    }
+    if (!ok && firstInvalid) { firstInvalid.focus({ preventScroll: false }); }
+    return ok;
+  }
+
+  function showStep(step, focus) {
+    currentStep = Math.min(Math.max(step, 1), TOTAL_STEPS);
+    S.$$('[data-step]').forEach(function (panel) {
+      var active = parseInt(panel.getAttribute('data-step'), 10) === currentStep;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+    S.$$('[data-step-dot]').forEach(function (dot) {
+      var n = parseInt(dot.getAttribute('data-step-dot'), 10);
+      dot.classList.toggle('is-active', n === currentStep);
+      dot.classList.toggle('is-done', n < currentStep);
+      if (n === currentStep) { dot.setAttribute('aria-current', 'step'); } else { dot.removeAttribute('aria-current'); }
+    });
+    var prev = document.querySelector('[data-step-prev]');
+    var next = document.querySelector('[data-step-next]');
+    var submit = document.querySelector('[data-submit]');
+    if (prev) { prev.hidden = currentStep === 1; }
+    if (next) { next.hidden = currentStep === TOTAL_STEPS; }
+    if (submit) { submit.hidden = currentStep !== TOTAL_STEPS; }
+
+    var status = document.querySelector('[data-form-status]');
+    if (status) { status.className = 'form-status'; status.innerHTML = ''; }
+
+    if (focus) {
+      var panel = document.querySelector('[data-step="' + currentStep + '"]');
+      var target = panel && panel.querySelector('input, select, textarea');
+      if (target) { target.focus({ preventScroll: true }); }
+      var card = document.querySelector('[data-apply-form-wrap]');
+      if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  }
+
+  function statusMessage(kind, html) {
+    var el = document.querySelector('[data-form-status]');
+    if (!el) { return; }
+    el.className = 'form-status is-' + kind;
+    el.innerHTML = html;
   }
 
   function setFile(file) {
@@ -163,23 +226,18 @@
 
   function fillOffers() {
     var sel = document.getElementById('offer');
-    if (!sel) { return; }
+    if (!sel || sel.dataset.filled) { return; }
     STORE.getOffers().filter(function (o) { return o.online; }).forEach(function (o) {
       var opt = document.createElement('option');
       opt.value = o.id;
       opt.textContent = o.title + ' — ' + o.org + ' (' + o.city + ')';
       sel.appendChild(opt);
     });
-    var params = new URLSearchParams(window.location.search);
-    var id = params.get('offre');
+    sel.dataset.filled = '1';
+    var qs = window.location.search;
+    if (!qs && window.location.hash.indexOf('?') > -1) { qs = window.location.hash.slice(window.location.hash.indexOf('?')); }
+    var id = new URLSearchParams(qs).get('offre');
     if (id) { sel.value = id; }
-  }
-
-  function statusMessage(kind, html) {
-    var el = document.querySelector('[data-form-status]');
-    if (!el) { return; }
-    el.className = 'form-status is-' + kind;
-    el.innerHTML = html;
   }
 
   function readFile(file) {
@@ -192,21 +250,28 @@
     });
   }
 
+  function goToConfirmation(ref) {
+    if (window.STAGY_PREVIEW) {
+      window.location.hash = '#/confirmation?ref=' + encodeURIComponent(ref) + '&type=candidature';
+    } else {
+      window.location.href = 'confirmation.html?ref=' + encodeURIComponent(ref) + '&type=candidature';
+    }
+  }
+
   function submit(e) {
     e.preventDefault();
-    var form = e.target;
-    var names = ['firstName', 'lastName', 'email', 'phone', 'city', 'specialty', 'level', 'message'];
-    var firstInvalid = null;
-    names.forEach(function (n) {
-      var ok = validateField(n);
-      if (!ok && !firstInvalid) { firstInvalid = field(n); }
-    });
-    if (!validateType() && !firstInvalid) { firstInvalid = form.querySelector('[name="type"]'); }
-    if (!validateCv() && !firstInvalid) { firstInvalid = document.getElementById('cv'); }
-
-    if (firstInvalid) {
-      statusMessage('error', 'Certains champs demandent une correction. Vérifiez les messages en rouge ci-dessous.');
-      firstInvalid.focus({ preventScroll: false });
+    var ok = true;
+    var failingStep = 0;
+    for (var step = 1; step <= TOTAL_STEPS; step++) {
+      if (!validateStep(step)) {
+        ok = false;
+        if (!failingStep) { failingStep = step; }
+      }
+    }
+    if (!ok) {
+      showStep(failingStep || currentStep, false);
+      statusMessage('error', 'Certains champs demandent une correction. Vérifiez les messages en rouge.');
+      validateStep(failingStep || currentStep);
       return;
     }
 
@@ -215,54 +280,25 @@
     statusMessage('ok', 'Envoi de votre candidature…');
 
     readFile(cvFile).then(function (dataUrl) {
-      var candidate = {
+      var result = STORE.addCandidate({
         firstName: field('firstName').value.trim(),
         lastName: field('lastName').value.trim(),
         email: field('email').value.trim(),
         phone: field('phone').value.trim(),
         city: field('city').value.trim(),
         specialty: field('specialty').value,
-        level: field('level').value,
+        level: (document.querySelector('[data-apply-form] [name="level"]:checked') || {}).value || 'Non précisé',
         type: (document.querySelector('[data-apply-form] [name="type"]:checked') || {}).value || 'Stage',
         message: field('message').value.trim(),
         offerId: (document.getElementById('offer') || {}).value || '',
         cvName: cvFile ? cvFile.name : '',
         cvSize: cvFile ? cvFile.size : 0,
-        cvDataUrl: dataUrl
-      };
-
-      var result = STORE.addCandidate(candidate);
+        cvDataUrl: dataUrl,
+        consent: true
+      });
       var c = result.candidate;
-
-      /* Confirmation */
-      var formWrap = document.querySelector('[data-apply-form-wrap]');
-      var success = document.querySelector('[data-apply-success]');
-      if (formWrap) { formWrap.hidden = true; }
-      if (success) { success.hidden = false; }
-
-      var ref = document.querySelector('[data-ref]');
-      if (ref) { ref.textContent = c.ref; }
-
-      var offer = c.offerId ? STORE.getOffer(c.offerId) : null;
-      var recap = document.querySelector('[data-recap]');
-      if (recap) {
-        recap.innerHTML = '' +
-          '<div><dt>Candidat</dt><dd>' + S.esc(c.firstName + ' ' + c.lastName) + '</dd></div>' +
-          '<div><dt>Type recherché</dt><dd>' + S.esc(c.type) + '</dd></div>' +
-          '<div><dt>Ville</dt><dd>' + S.esc(c.city) + '</dd></div>' +
-          '<div><dt>Offre</dt><dd>' + (offer ? S.esc(offer.title + ' — ' + offer.org) : 'Candidature spontanée') + '</dd></div>' +
-          '<div><dt>CV</dt><dd>' + (c.cvName ? S.esc(c.cvName) : 'Non joint') + '</dd></div>';
-      }
-
-      if (!result.persisted) {
-        statusMessage('error', 'Votre candidature a été enregistrée pour cette session, mais le stockage du navigateur est plein : le CV n’a pas pu être conservé.');
-      }
       S.toast('Candidature enregistrée sous la référence ' + c.ref);
-      if (success) { success.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      if (button) {
-        button.disabled = false;
-        button.innerHTML = 'Envoyer ma candidature';
-      }
+      goToConfirmation(c.ref);
     });
   }
 
@@ -275,17 +311,19 @@
       form.dataset.bound = '1';
       form.addEventListener('submit', submit);
 
-      ['firstName', 'lastName', 'email', 'phone', 'city', 'specialty', 'level', 'message'].forEach(function (n) {
+      ['firstName', 'lastName', 'email', 'phone', 'city', 'specialty', 'message'].forEach(function (n) {
         var el = field(n);
         if (!el) { return; }
-        el.addEventListener('blur', function () { validateField(n); updateProgress(); });
+        el.addEventListener('blur', function () { validateField(n); });
         el.addEventListener('input', function () {
           if (wrapOf(el).classList.contains('has-error')) { validateField(n); }
-          updateProgress();
         });
       });
+
       form.addEventListener('change', function (e) {
-        if (e.target.name === 'type') { validateType(); updateProgress(); }
+        if (e.target.name === 'type') { validateType(); }
+        if (e.target.name === 'level') { validateLevel(); }
+        if (e.target.name === 'consent') { validateConsent(); }
       });
 
       var counter = document.querySelector('[data-char-count]');
@@ -296,7 +334,28 @@
         sync();
       }
 
-      /* CV */
+      var next = document.querySelector('[data-step-next]');
+      var prev = document.querySelector('[data-step-prev]');
+      if (next) {
+        next.addEventListener('click', function () {
+          if (!validateStep(currentStep)) {
+            statusMessage('error', 'Complétez les champs signalés pour continuer.');
+            return;
+          }
+          showStep(currentStep + 1, true);
+        });
+      }
+      if (prev) {
+        prev.addEventListener('click', function () { showStep(currentStep - 1, true); });
+      }
+
+      S.$$('[data-step-dot]').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var n = parseInt(dot.getAttribute('data-step-dot'), 10);
+          if (n < currentStep) { showStep(n, true); }
+        });
+      });
+
       var input = document.getElementById('cv');
       var dropzone = document.querySelector('[data-dropzone]');
       if (dropzone && input) {
@@ -316,31 +375,13 @@
         dropzone.addEventListener('drop', function (e) {
           var files = e.dataTransfer && e.dataTransfer.files;
           if (files && files[0]) {
-            try { input.files = files; } catch (err) { /* certains navigateurs refusent */ }
+            try { input.files = files; } catch (err) { /* navigateur restrictif */ }
             setFile(files[0]);
           }
         });
       }
-
-      var again = document.querySelector('[data-apply-again]');
-      if (again) {
-        again.addEventListener('click', function () {
-          var formWrap = document.querySelector('[data-apply-form-wrap]');
-          var success = document.querySelector('[data-apply-success]');
-          if (success) { success.hidden = true; }
-          if (formWrap) { formWrap.hidden = false; }
-          form.reset();
-          setFile(null);
-          S.$$('.field', form).forEach(function (f) { f.classList.remove('has-error', 'is-valid'); });
-          statusMessage('ok', '');
-          var status = document.querySelector('[data-form-status]');
-          if (status) { status.className = 'form-status'; status.innerHTML = ''; }
-          updateProgress();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
     }
 
-    updateProgress();
+    showStep(1, false);
   };
 })();

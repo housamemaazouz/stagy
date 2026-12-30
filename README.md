@@ -19,11 +19,16 @@ Version en ligne actuelle : <https://housamemaazouz.github.io/stagy/>
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Accueil : services, méthode en trois étapes, offres à la une, témoignages |
-| `offres.html` | Liste des offres avec recherche, filtres (type, secteur, ville, contrat) et tri |
-| `candidature.html` | Formulaire de candidature avec validation et envoi du CV en PDF |
+| `offres.html` | Liste des offres avec recherche, filtres (type, secteur, ville, contrat), tri et chargement progressif |
+| `offre.html` | Fiche d'une offre (`offre.html?id=of-001`) : missions, profil, établissement, offres similaires, postuler |
+| `candidature.html` | Formulaire de candidature en quatre étapes (coordonnées, formation, type d'opportunité, CV) avec consentement obligatoire |
 | `entreprises.html` | Présentation et formulaire de publication d'offre pour les établissements |
 | `a-propos.html` | Histoire, mission, valeurs et chiffres |
-| `contact.html` | Coordonnées, formulaire, carte et horaires |
+| `contact.html` | Coordonnées, WhatsApp, formulaire et horaires |
+| `faq.html` | Questions fréquentes (candidats et établissements) |
+| `confidentialite.html` | Politique de confidentialité et traitement des données (modèle à valider) |
+| `conditions.html` | Conditions d'utilisation et d'accompagnement (modèle à valider) |
+| `confirmation.html` | Confirmation d'envoi avec numéro de référence (`confirmation.html?ref=STG-…`) |
 | `admin.html` | Espace d'administration (démonstration) |
 | `preview.html` | Version « un seul fichier » : tout le site dans une page, pratique pour montrer le projet |
 
@@ -32,7 +37,9 @@ Version en ligne actuelle : <https://housamemaazouz.github.io/stagy/>
 ```
 /
 ├── index.html, offres.html, candidature.html, entreprises.html,
-│   a-propos.html, contact.html, admin.html, preview.html
+│   a-propos.html, contact.html, faq.html, offre.html,
+│   confidentialite.html, conditions.html, confirmation.html,
+│   admin.html, preview.html
 ├── README.md
 └── assets/
     ├── css/style.css          → tout le design (couleurs, typographie, composants)
@@ -44,6 +51,8 @@ Version en ligne actuelle : <https://housamemaazouz.github.io/stagy/>
     │   ├── candidature.js     → validation du formulaire et CV
     │   ├── entreprises.js     → formulaire de publication
     │   ├── contact.js         → formulaire de contact
+    │   ├── offre.js           → fiche d'une offre
+    │   ├── confirmation.js    → page de confirmation (numéro de référence)
     │   └── admin.js           → espace d'administration
     ├── img/                   → logo, photos, icônes
     ├── fonts/                 → Playfair Display et Inter (auto-hébergées)
@@ -86,19 +95,39 @@ Les offres d'origine sont dans **`assets/js/data.js`**, dans le tableau `offers`
 
 ---
 
+## 2 bis. Activer WhatsApp
+
+Le bouton flottant et la carte WhatsApp de la page Contact restent inactifs tant qu'aucun numéro n'est renseigné. Dans **`assets/js/data.js`** :
+
+```js
+brand: {
+  whatsapp: ''      // ex. '+212612345678' (format international, sans espaces)
+}
+```
+
+Dès que le numéro est renseigné, le bouton flottant et le bouton « Écrire sur WhatsApp » ouvrent la conversation avec un message prérempli. Tant qu'il est vide, ils renvoient vers la page Contact.
+
+---
+
 ## 3. Changer les identifiants de démonstration de l'admin
 
 Les identifiants actuels sont affichés sur la page de connexion : **admin@stagy.ma / stagy2026**.
 
-Ils se trouvent dans **`assets/js/store.js`** :
+Ils se trouvent dans **`assets/js/store.js`**, sous forme d'empreinte SHA-256 (le mot de passe n'est pas écrit en clair) :
 
 ```js
-var DEMO_LOGIN = { email: 'admin@stagy.ma', password: 'stagy2026' };
+var DEMO_LOGIN = {
+  email: 'admin@stagy.ma',
+  salt: 'stagy-demo-2026',
+  hash: '2aa48b86…ba9679'   // SHA-256 de salt + mot de passe
+};
 ```
 
-Remplacez la valeur, puis supprimez le bloc `demo-note` dans `admin.html` (la phrase « Identifiants de démonstration… ») si vous ne voulez plus les afficher.
+Pour changer le mot de passe, calculez l'empreinte `SHA-256(salt + nouveau_mot_de_passe)` (par exemple sur <https://emn178.github.io/online-tools/sha256.html>) et remplacez `hash` et `salt`. Supprimez le bloc `demo-note` de `admin.html` si vous ne voulez plus afficher les identifiants de démonstration.
 
-**Important :** cette protection est purement cosmétique. Le mot de passe est visible dans le code source de la page par n'importe quel visiteur. Elle suffit pour une démonstration, jamais pour des données réelles.
+L'espace ajoute une session de 30 minutes et un blocage de 5 minutes après 5 tentatives échouées.
+
+**Important :** dans un site statique, cette protection reste une démonstration. Une empreinte dans le code peut être attaquée hors ligne, et les données sont dans le navigateur du visiteur, pas sur un serveur. Elle suffit pour montrer le parcours, jamais pour de vraies candidatures.
 
 ---
 
@@ -108,11 +137,14 @@ Remplacez la valeur, puis supprimez le bloc `demo-note` dans `admin.html` (la ph
 | --- | --- | --- |
 | Candidatures | Enregistrées dans le navigateur du visiteur | Envoyer vers un serveur + base de données |
 | CV en PDF | Stocké en data URL dans le navigateur (2 Mo max) | Téléversement vers un stockage (S3, Cloudflare R2…) |
-| Compte administrateur | Identifiants fixes dans le code | Vraie authentification avec mots de passe hachés |
+| Compte administrateur | Empreinte SHA-256 dans le code, session 30 min, blocage après 5 essais | Vraie authentification côté serveur |
+| WhatsApp | Bouton flottant et carte Contact désactivés tant que le numéro n'est pas renseigné (`data.js`, `brand.whatsapp`) | Renseigner le numéro au format international, ex. `+2126…` |
+| Adresse et carte (Contact) | Carte retirée, encadré « adresse à confirmer » | Renseigner l'adresse réelle |
+| Pages légales | Textes génériques marqués « modèle à faire valider » | Faire valider par un juriste + identité légale de l'entreprise |
+| Offres, témoignages, histoire | Exemples de démonstration | Remplacer par les vraies offres et les vrais retours |
 | Demandes des entreprises | Enregistrées localement | Envoi par e-mail ou base de données |
 | Témoignages | Exemples rédigés pour la maquette | Remplacer par de vrais retours de candidats |
 | Chiffres (À propos) | Marqués « exemple » sur la page | Remplacer par vos données réelles |
-| Carte (Contact) | Emplacement réservé | Intégrer Google Maps ou OpenStreetMap |
 | Horaires (Contact) | 9 h – 18 h en semaine, samedi matin | Confirmer vos horaires réels |
 | Version arabe | Bouton de langue présent, message « bientôt » | Traduction complète + sens de lecture droite à gauche |
 

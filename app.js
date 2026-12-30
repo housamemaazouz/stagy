@@ -72,11 +72,17 @@ window.STAGY = window.STAGY || {};
 
   /* ---------------- Carte d'offre ---------------- */
 
+  S.offerHref = function (offer) {
+    return window.STAGY_PREVIEW
+      ? '#/offre?id=' + encodeURIComponent(offer.id)
+      : 'offre.html?id=' + encodeURIComponent(offer.id);
+  };
+
   S.offerCard = function (offer, options) {
     options = options || {};
     var pillClass = offer.type === 'emploi' ? 'pill pill--navy' : 'pill';
     return '' +
-      '<article class="offer-card" data-offer-card="' + esc(offer.id) + '">' +
+      '<a class="offer-card" href="' + S.offerHref(offer) + '" data-offer-card="' + esc(offer.id) + '">' +
         '<div class="offer-card__top">' +
           '<span class="' + pillClass + '">' + typeLabel(offer.type) + '</span>' +
           '<span class="small muted">' + esc(offer.city) + '</span>' +
@@ -89,10 +95,11 @@ window.STAGY = window.STAGY || {};
           '<span>' + iconClock() + esc(offer.duration || 'À définir') + '</span>' +
           '<span>' + iconBrief() + esc(offer.sector) + '</span>' +
         '</div>' +
-        '<span class="offer-card__cta">Voir l’offre' +
+        '<span class="offer-card__date small muted">Publiée le ' + formatDate(offer.published) + '</span>' +
+        '<span class="offer-card__cta">Détails de l’offre' +
           '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>' +
         '</span>' +
-      '</article>';
+      '</a>';
   };
 
   function iconPin() {
@@ -170,6 +177,51 @@ window.STAGY = window.STAGY || {};
     }
 
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+    /* Bouton WhatsApp flottant */
+    if (!document.querySelector('.wa-float') && !document.body.classList.contains('no-wa')) {
+      var waNum = (window.STAGY_DATA.brand.whatsapp || '').replace(/[^0-9]/g, '');
+      var wa = document.createElement('a');
+      wa.className = 'wa-float';
+      wa.setAttribute('aria-label', 'Nous écrire sur WhatsApp');
+      wa.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.9 12l-.3.5.7 2.5-2.6-.7-.5.3A8 8 0 1 1 12 4zm-3 4c-.3 0-.6.1-.8.4-.3.3-.8.9-.8 1.9s.7 2 1 2.4c.4.5 1.6 2.4 4 3.4 2 .8 2.4.7 2.8.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.5-1.9-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4H9z"/></svg>' +
+        '<span class="wa-float__tip">' + (waNum ? 'Écrire sur WhatsApp' : 'WhatsApp bientôt disponible') + '</span>';
+      if (waNum) {
+        wa.href = 'https://wa.me/' + waNum;
+        wa.target = '_blank';
+        wa.rel = 'noopener';
+      } else {
+        wa.href = 'contact.html';
+        wa.addEventListener('click', function (ev) {
+          if (!window.STAGY_PREVIEW) { return; }
+          ev.preventDefault();
+          toast('Le numéro WhatsApp sera ajouté prochainement.');
+        });
+      }
+      document.body.appendChild(wa);
+    }
+
+    /* Carte WhatsApp : activée seulement si un numéro est renseigné */
+    var waCard = document.querySelector('[data-whatsapp-card]');
+    if (waCard) {
+      var wa = (window.STAGY_DATA.brand.whatsapp || '').replace(/[^0-9]/g, '');
+      var label = document.querySelector('[data-whatsapp-label]');
+      var note = document.querySelector('[data-whatsapp-note]');
+      if (wa) {
+        waCard.setAttribute('href', 'https://wa.me/' + wa);
+        if (label) { label.textContent = '+' + wa; }
+        if (note) { note.textContent = 'Réponse en journée'; }
+      } else {
+        waCard.removeAttribute('target');
+        waCard.setAttribute('href', '#');
+        waCard.addEventListener('click', function (e) {
+          e.preventDefault();
+          toast('Le numéro WhatsApp sera ajouté prochainement.');
+        });
+        if (label) { label.textContent = 'Numéro à compléter'; }
+        if (note) { note.textContent = 'Bientôt disponible'; }
+      }
+    }
   }
 
   /* ---------------- Animations à l'apparition ---------------- */
@@ -235,21 +287,8 @@ window.STAGY = window.STAGY || {};
   /* ---------------- Ouverture d'une offre ---------------- */
 
   function bindOfferCards(scope) {
-    $$('[data-offer-card]', scope || document).forEach(function (card) {
-      if (card.dataset.bound) { return; }
-      card.dataset.bound = '1';
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      var open = function () {
-        var id = card.getAttribute('data-offer-card');
-        if (S.openOffer) { S.openOffer(id); }
-        else { window.location.href = 'offres.html?offre=' + encodeURIComponent(id); }
-      };
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-      });
-    });
+    /* Les cartes sont de vrais liens vers la page de détail : rien à lier. */
+    return scope;
   }
   S.bindOfferCards = bindOfferCards;
 

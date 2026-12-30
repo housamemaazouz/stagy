@@ -15,6 +15,7 @@ window.STAGY_DATA = (function () {
     phone: '0522 22 26 22',
     phoneHref: 'tel:+212522222622',
     email: 'stagtech@gmail.com',
+    whatsapp: '',            /* ex. '212612345678' : à compléter par STAGY */
     instagram: 'stagy.hunter',
     instagramUrl: 'https://instagram.com/stagy.hunter',
     price: 149,
