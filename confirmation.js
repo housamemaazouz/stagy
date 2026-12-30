@@ -29,6 +29,9 @@
       if (box) { box.hidden = false; }
       var refBox = document.querySelector('[data-confirm-ref-box]');
       if (refBox) { refBox.hidden = true; }
+      var badge = document.querySelector('[data-confirm-badge]');
+      if (badge) { badge.classList.add('success-badge--muted'); }
+      set('[data-confirm-eyebrow]', 'Référence inconnue');
       set('[data-confirm-title]', 'Nous n’avons pas retrouvé ce dossier');
       set('[data-confirm-intro]', 'La référence indiquée ne correspond à aucun envoi enregistré dans ce navigateur.');
       var next = document.querySelector('[data-confirm-next]');
